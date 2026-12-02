@@ -10,7 +10,6 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/image": "^0.18.0",
     "@astrojs/react": "4.4.2",
     "astro": "5.18.2",
     "framer-motion": "^12.0.0",
