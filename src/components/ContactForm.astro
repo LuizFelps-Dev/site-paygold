@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+import { games } from '../data/games';
+---
+
+<form id="contact-form" class="glass rounded-2xl p-6 shadow-card sm:p-8">
+  <div class="mb-6 flex items-center gap-3">
+    <span class="game-orb grid h-10 w-10 place-items-center rounded-xl text-ink-950" style="--from:#e9c766;--to:#f07fae">
+      <Icon name="send" class="h-5 w-5" />
+    </span>
+    <div>
+      <h3 class="font-display text-lg font-bold text-white">Pedido rápido</h3>
+      <p class="text-xs text-slate-400">Preencha e abra uma conversa pronta no WhatsApp.</p>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <div>
+      <label for="cf-nome" class="mb-1.5 block text-xs font-semibold text-slate-400">Seu nome</label>
+      <input id="cf-nome" name="nome" type="text" required minlength="2" placeholder="Como podemos te chamar?" class="field" />
+    </div>
+
+    <div>
+      <label for="cf-jogo" class="mb-1.5 block text-xs font-semibold text-slate-400">Jogo</label>
+      <select id="cf-jogo" name="jogo" required class="field">
+        <option value="" disabled selected>Selecione o jogo</option>
+        {
+          games.map((game) => (
+            <option value={game.name}>{game.name}</option>
+          ))
+        }
+        <option value="Outro jogo">Outro jogo</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="cf-tipo" class="mb-1.5 block text-xs font-semibold text-slate-400">O que você procura?</label>
+      <select id="cf-tipo" name="tipo" required class="field">
+        <option value="Gold e itens" selected>Gold e itens</option>
+        <option value="Gold">Somente gold</option>
+        <option value="Itens">Somente itens</option>
+      </select>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="cf-quantidade" class="mb-1.5 block text-xs font-semibold text-slate-400">Quantidade (opcional)</label>
+        <input id="cf-quantidade" name="quantidade" type="text" placeholder="Ex.: 10M" class="field" />
+      </div>
+      <div>
+        <label for="cf-whatsapp" class="mb-1.5 block text-xs font-semibold text-slate-400">Seu WhatsApp</label>
+        <input id="cf-whatsapp" name="whatsapp" type="tel" required placeholder="(00) 00000-0000" class="field" />
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary w-full">
+      Enviar pelo WhatsApp
+      <Icon name="arrow" class="h-4 w-4" />
+    </button>
+    <p id="cf-status" class="hidden text-center text-xs text-emerald-400" role="status">
+      Conversa aberta em uma nova aba. Se nada aparecer, clique novamente.
+    </p>
+  </div>
+</form>
+
+<script>
+  import { siteConfig } from '../data/site';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLElement>('#cf-status');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const nome = String(data.get('nome') ?? '').trim();
+    const jogo = String(data.get('jogo') ?? '').trim();
+    const tipo = String(data.get('tipo') ?? 'Gold e itens').trim();
+    const quantidade = String(data.get('quantidade') ?? '').trim();
+    const whatsapp = String(data.get('whatsapp') ?? '').trim();
+
+    const mensagem = [
+      `Olá! Meu nome é ${nome}.`,
+      `Tenho interesse em ${tipo.toLowerCase()} de ${jogo}${quantidade ? ` — quantidade: ${quantidade}` : ''}.`,
+      `Meu WhatsApp é ${whatsapp}. Pode me passar os valores?`,
+    ].join(' ');
+
+    const url = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    status?.classList.remove('hidden');
+  });
+</script>

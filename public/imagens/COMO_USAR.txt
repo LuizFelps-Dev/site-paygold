@@ -1,0 +1,24 @@
+COLOQUE SUAS IMAGENS AQUI
+
+Nomes usados atualmente (um para cada jogo):
+  priston-tale.jpg
+  cabal.jpg
+  tibia.jpg
+  world-of-warcraft.jpg
+  lineage-2.jpg
+  metin-2.jpg
+  ragnarok.jpg
+  mu-online.jpg
+  flyff.jpg
+  perfect-world.png
+  aion.jpg
+  black-desert.jpg
+  lost-ark.jpg
+  new-world.jpg
+  albion-online.jpg
+
+Formatos aceitos: PNG (ideal, com fundo transparente), WebP ou JPG.
+Tamanho sugerido: 400 x 560 px (cards) — o hero usa a mesma imagem redimensionada.
+
+Para trocar uma imagem, substitua o arquivo com o mesmo nome ou altere o campo
+`image` do jogo em src/data/games.ts e rode `npm run build`.

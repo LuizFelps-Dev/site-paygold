@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Machado de batalha épico centralizado -->
+  <!-- Cabo -->
+  <path d="M22 46L44 18" stroke="#111119" stroke-width="5" stroke-linecap="round"/>
+  <path d="M22 46L44 18" stroke="#f4dd93" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Lâmina do machado -->
+  <path d="M36 12C42 14 52 24 50 34C48 38 42 42 36 40C30 38 28 26 36 12Z" fill="#111119" stroke="#f4dd93" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M38 16C43 18 48 25 47 31C45 35 40 37 36 36C32 35 31 26 38 16Z" fill="#d4a93f"/>
+  
+  <!-- Detalhe do cabo (base) -->
+  <circle cx="20" cy="48" r="3" fill="#111119"/>
+  <circle cx="20" cy="48" r="1.5" fill="#f4dd93"/>
+</svg>

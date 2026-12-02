@@ -1,0 +1,94 @@
+---
+import CharacterArt from './CharacterArt.astro';
+import Icon from './Icon.astro';
+import type { Game } from '../data/games';
+import { gameWaLink } from '../utils/whatsapp';
+
+interface Props {
+  game: Game;
+  index: number;
+}
+
+const { game, index } = Astro.props;
+const href = gameWaLink(game);
+---
+
+<article
+  class="game-border group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-800/70 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-28px_var(--from)] hover:scale-105 hover:z-50 hover:shadow-[0_40px_100px_rgba(0,0,0,0.9)]"
+  style={`--from:${game.from};--to:${game.to}`}
+>
+  <div class="game-tint relative h-48 overflow-hidden border-b border-white/[0.06]">
+    <div class="grid-bg absolute inset-0 opacity-70"></div>
+    <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink-800 to-transparent"></div>
+
+    {
+      game.image ? (
+        <>
+          {game.image ? (
+            <>
+              <img
+                src={game.image}
+                alt={`Arte de ${game.name}`}
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover opacity-90 saturate-[1.15] contrast-[1.06] transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 mix-blend-soft-light"
+                style={`background:linear-gradient(155deg, ${game.from}, transparent 50%, ${game.to});opacity:.65`}
+              />
+            </>
+          ) : null}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-800 via-ink-800/10 to-transparent" />
+        </>
+      ) : (
+        <CharacterArt
+          from={game.from}
+          to={game.to}
+          weapon={game.weapon}
+          accessory={game.accessory}
+          uid={`card-${game.id}`}
+          class="relative mx-auto h-52 w-44 drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-1"
+        />
+      )
+    }
+
+    <span
+      class="absolute left-4 top-4 rounded-full border border-white/10 bg-black/40 px-2.5 py-1 font-display text-[10px] font-bold tracking-widest text-white/70"
+    >
+      #{String(index + 1).padStart(2, '0')}
+    </span>
+    <span class="absolute right-4 top-4 text-2xl drop-shadow-lg" aria-hidden="true">{game.emoji}</span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-display text-lg font-bold text-white">{game.name}</h3>
+    <p class="mt-1.5 text-sm leading-relaxed text-slate-400">{game.tagline}</p>
+
+    <div class="mt-4 flex flex-wrap gap-1.5">
+      {
+        game.tags.map((tag) => (
+          <span class="rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium text-slate-400">
+            {tag}
+          </span>
+        ))
+      }
+    </div>
+
+    <div class="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4">
+      <div>
+        <p class="text-[10px] uppercase tracking-widest text-slate-500">A partir de</p>
+        <p class="font-display text-sm font-bold text-gold-300">Sob consulta</p>
+      </div>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2.5 text-xs font-bold text-white transition-all hover:border-transparent hover:bg-gradient-to-r hover:from-gold-400 hover:to-gold-500 hover:text-ink-950"
+        aria-label={`Comprar gold e itens de ${game.name} no WhatsApp`}
+      >
+        Comprar agora
+        <Icon name="arrowUp" class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a10"/>
+      <stop offset="1" stop-color="#171026"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4dd93"/>
+      <stop offset="0.5" stop-color="#f06ba6"/>
+      <stop offset="1" stop-color="#8b7cff"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#d4a93f" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#d4a93f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <ellipse cx="600" cy="300" rx="520" ry="300" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06">
+    <path d="M0 100h1200M0 200h1200M0 300h1200M0 400h1200M0 500h1200"/>
+    <path d="M100 0v630M200 0v630M300 0v630M400 0v630M500 0v630M600 0v630M700 0v630M800 0v630M900 0v630M1000 0v630M1100 0v630"/>
+  </g>
+  <text x="600" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="86" font-weight="700" fill="url(#txt)">AUREUM GOLD</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" fill="#c9c9d6">Gold para 15 MMORPGs</text>
+  <text x="600" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#8b8b9c">Entrega rápida · Atendimento no WhatsApp · Nostalgia garantida</text>
+  <rect x="470" y="450" width="260" height="66" rx="33" fill="#25d366"/>
+  <text x="600" y="493" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#062c17">Comprar gold</text>
+</svg>

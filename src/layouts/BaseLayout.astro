@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import WhatsAppButton from '../components/WhatsAppButton';
+import { games } from '../data/games';
+import { siteConfig } from '../data/site';
+import { defaultWaLink } from '../utils/whatsapp';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${siteConfig.brand} — Gold e itens para MMORPGs`,
+  description = siteConfig.description,
+} = Astro.props;
+
+const siteUrl = (Astro.site ?? new URL('https://seusite.com.br')).href.replace(/\/$/, '');
+const canonicalUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
+const ogImage = `${siteUrl}/og-image.svg`;
+const keywords = `gold e itens mmorpg, ${games.flatMap((game) => [`gold ${game.name.toLowerCase()}`, `itens ${game.name.toLowerCase()}`]).join(', ')}`;
+
+/** JSON-LD: Service + Product em um único grafo. */
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: siteConfig.brand,
+      description,
+      inLanguage: 'pt-BR',
+    },
+    {
+      '@type': 'Service',
+      '@id': `${siteUrl}/#service`,
+      name: 'Venda de gold e itens para MMORPGs',
+      serviceType: 'Gold e itens virtuais para MMORPG',
+      description,
+      provider: {
+        '@type': 'Organization',
+        name: siteConfig.brand,
+        url: siteUrl,
+      },
+      areaServed: 'BR',
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceUrl: defaultWaLink,
+        servicePhone: `+${siteConfig.whatsapp}`,
+      },
+    },
+    {
+      '@type': 'Product',
+      '@id': `${siteUrl}/#product`,
+      name: 'Gold e itens MMORPG — 15 jogos suportados',
+      description,
+      category: 'Virtual Goods',
+      brand: {
+        '@type': 'Brand',
+        name: siteConfig.brand,
+      },
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'BRL',
+        lowPrice: '9.90',
+        availability: 'https://schema.org/InStock',
+        url: siteUrl,
+      },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content={keywords}
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050508" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={siteConfig.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSP fallback (para hosts sem _headers). O _headers do Cloudflare Pages tem precedência. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://plausible.io https://wa.me; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none';"
+    />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-screen bg-ink-950">
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-gold-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink-950"
+    >
+      Pular para o conteúdo
+    </a>
+    <slot />
+    <WhatsAppButton client:load />
+  </body>
+</html>

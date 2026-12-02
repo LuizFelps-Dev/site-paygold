@@ -1,0 +1,85 @@
+---
+/** Colagem épica: imagens sobrepostas em leque, derivando suavemente para cima/baixo e lateralmente. */
+import type { Game } from '../data/games';
+
+interface Props {
+  images: Array<Game & { image: string }>;
+}
+
+const { images } = Astro.props;
+const center = (images.length - 1) / 2;
+const vertical = [22, -10, 14, -18, 6, -20, 12, -8, 20, -12];
+
+const cards = images.map((game, index) => {
+  const distance = Math.abs(index - center);
+  return {
+    game,
+    left: 50 + (index - center) * 6.6,
+    rot: (index - center) * 3.6,
+    rotDelta: index % 2 === 0 ? 2.4 : -2.4,
+    dx: (index % 2 === 0 ? 1 : -1) * (7 + distance * 2),
+    dy: vertical[index % vertical.length],
+    scale: 1 - distance * 0.055,
+    duration: 6.4 + distance * 0.8,
+    delay: -index * 0.9,
+    z: Math.round(30 - distance),
+  };
+});
+---
+
+<div
+  class="hero-collage relative mx-auto mt-10 min-h-[420px] w-full overflow-hidden sm:mt-14 sm:min-h-[520px]"
+  aria-hidden="true"
+>
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(212,169,63,0.14),transparent_65%)]"></div>
+
+  {
+    cards.map((card) => (
+      <div
+        class="hero-card absolute top-1/2 transition-all duration-300 hover:scale-125 hover:z-50 hover:shadow-[0_40px_100px_rgba(0,0,0,0.9)]"
+        style={`
+          --rot:${card.rot}deg;
+          --rdelta:${card.rotDelta}deg;
+          --dx:${card.dx}px;
+          --dy:${card.dy}px;
+          transform: translateY(var(--dy));
+          --scale:${card.scale};
+          --dur:${card.duration}s;
+          --delay:${card.delay}s;
+          left:${card.left}%;
+          z-index:${card.z};
+          --from:${card.game.from};
+          --to:${card.game.to};
+        `}
+      >
+        <div class="hero-card-inner relative h-full w-full overflow-hidden rounded-2xl border border-white/15 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.95)]">
+          {card.game.image ? (
+            <>
+              <img
+                src={card.game.image}
+                alt=""
+                loading="eager"
+                class="h-full w-full object-cover opacity-90 saturate-[1.15] contrast-[1.06]"
+              />
+              <div
+                class="absolute inset-0 mix-blend-soft-light"
+                style={`background:linear-gradient(160deg, ${card.game.from}, transparent 45%, ${card.game.to});opacity:.7`}
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-white/5" />
+            </>
+          ) : null}
+          <div
+            class="absolute inset-0 rounded-2xl ring-1 ring-inset"
+            style="box-shadow:inset 0 0 24px -6px var(--from)"
+          />
+          <span class="absolute bottom-3 left-3 font-display text-[10px] font-bold uppercase tracking-widest text-white/80 drop-shadow">
+            {card.game.name}
+          </span>
+        </div>
+      </div>
+    ))
+  }
+
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink-950 to-transparent"></div>
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink-950 to-transparent"></div>
+</div>

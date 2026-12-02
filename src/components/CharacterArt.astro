@@ -1,0 +1,167 @@
+---
+/**
+ * Silhueta de personagem em gradiente, desenhada em SVG puro (sem imagens externas).
+ * Cada jogo recebe uma combinação diferente de arma e acessório, criando a "linagem"
+ * de heróis nostálgicos do hero e os retratos dos cards.
+ */
+import type { Accessory, Weapon } from '../data/games';
+
+interface Props {
+  from: string;
+  to: string;
+  weapon: Weapon;
+  accessory: Accessory;
+  /** ID único para os gradientes (evita colisão entre SVG's da mesma página). */
+  uid: string;
+  class?: string;
+}
+
+const { from, to, weapon, accessory, uid, class: className = '' } = Astro.props;
+const fill = `url(#grad-${uid})`;
+const glow = `glow-${uid}`;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 200 280"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id={`grad-${uid}`} x1="30" y1="10" x2="170" y2="270" gradientUnits="userSpaceOnUse">
+      <stop stop-color={from} />
+      <stop offset="0.52" stop-color={to} />
+      <stop offset="1" stop-color={from} />
+    </linearGradient>
+    <radialGradient id={glow}>
+      <stop stop-color={to} stop-opacity="0.5" />
+      <stop offset="1" stop-color={to} stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="100" cy="150" rx="94" ry="128" fill={`url(#${glow})`} />
+
+  <!-- Capa e pernas -->
+  <path d="M60 122 26 226l40-12 34 20 34-20 40 12-34-104Z" fill={fill} opacity="0.42" />
+  <path d="M74 196h22l-5 68H77l-6-68Zm30 0h22l9 68h-14l-10-68Z" fill={fill} opacity="0.92" />
+
+  <!-- Braços, torso e cabeça -->
+  <path d="M56 142 36 194l14 6 22-49Zm88 0 20 52-14 6-22-49Z" fill={fill} opacity="0.85" />
+  <path d="M100 78c-15 0-27 12-27 27 0 17 12 30 27 30s27-13 27-30c0-15-12-27-27-27Z" fill={fill} />
+  <path d="M58 146c3-20 19-33 42-33s39 13 42 33l8 58c1 8-5 14-13 14H63c-8 0-14-6-13-14l8-58Z" fill={fill} />
+
+  <!-- Detalhes de armadura -->
+  <path d="M100 118v78M78 132l22 12 22-12M66 176h68" stroke="#fff" stroke-opacity="0.2" stroke-width="2" />
+  <path d="M88 104h7m10 0h7" stroke="#fff" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
+
+  {
+    accessory === 'hood' && (
+      <path d="M68 106c1-32 15-50 32-50s31 18 32 50c-8-12-19-17-32-17s-24 5-32 17Z" fill={fill} />
+    )
+  }
+  {
+    accessory === 'crown' && (
+      <path d="m71 82 5-28 12 15 12-24 12 24 12-15 5 28Z" fill={fill} stroke="#fff" stroke-opacity="0.35" stroke-width="2" />
+    )
+  }
+  {
+    accessory === 'horns' && (
+      <Fragment>
+        <path d="M76 86C62 77 57 61 60 45c11 9 19 21 21 34Z" fill={fill} />
+        <path d="M124 86c14-9 19-25 16-41-11 9-19 21-21 34Z" fill={fill} />
+      </Fragment>
+    )
+  }
+  {
+    accessory === 'wings' && (
+      <Fragment>
+        <path d="M64 132 14 92l4 44 24 8-30 28 52-14Z" fill={fill} opacity="0.75" />
+        <path d="M136 132 186 92l-4 44-24 8 30 28-52-14Z" fill={fill} opacity="0.75" />
+      </Fragment>
+    )
+  }
+  {
+    accessory === 'halo' && (
+      <ellipse cx="100" cy="56" rx="34" ry="9" stroke={fill} stroke-width="5" opacity="0.85" />
+    )
+  }
+  {
+    accessory === 'helmet' && (
+      <Fragment>
+        <path d="M70 98c0-25 13-42 30-42s30 17 30 42l-13-9H83l-13 9Z" fill={fill} />
+        <path d="M100 58v70" stroke="#fff" stroke-opacity="0.3" stroke-width="3" />
+      </Fragment>
+    )
+  }
+
+  {
+    weapon === 'sword' && (
+      <Fragment>
+        <path d="M157 58h10l5 122h-20l5-122Z" fill={fill} stroke="#fff" stroke-opacity="0.35" stroke-width="1.5" />
+        <path d="M146 178h32v9h-32zM159 187h8v38h-8z" fill={fill} />
+        <circle cx="163" cy="232" r="6" fill={fill} />
+      </Fragment>
+    )
+  }
+  {
+    weapon === 'staff' && (
+      <Fragment>
+        <path d="M164 58v188" stroke={fill} stroke-width="7" stroke-linecap="round" />
+        <circle cx="164" cy="46" r="17" fill={fill} opacity="0.55" />
+        <path d="m164 26 9 20-9 20-9-20 9-20Z" fill={fill} />
+      </Fragment>
+    )
+  }
+  {
+    weapon === 'bow' && (
+      <Fragment>
+        <path d="M170 60c30 38 30 122 0 160" stroke={fill} stroke-width="7" stroke-linecap="round" />
+        <path d="M170 60 158 140l12 80" stroke="#fff" stroke-opacity="0.35" stroke-width="2" />
+      </Fragment>
+    )
+  }
+  {
+    weapon === 'dagger' && (
+      <Fragment>
+        <path d="M157 100h10l3 80h-16l3-80Z" fill={fill} />
+        <path d="M148 178h28v8h-28zM159 186h7v26h-7z" fill={fill} />
+      </Fragment>
+    )
+  }
+  {
+    weapon === 'axe' && (
+      <Fragment>
+        <path d="M163 62v186" stroke={fill} stroke-width="7" stroke-linecap="round" />
+        <path d="M162 66c-22 2-34 20-34 44l36 14 8-26-10-32Z" fill={fill} opacity="0.9" />
+        <path d="M164 66c22 2 34 20 34 44l-36 14-8-26 10-32Z" fill={fill} opacity="0.55" />
+      </Fragment>
+    )
+  }
+  {
+    weapon === 'scythe' && (
+      <Fragment>
+        <path d="M165 52v196" stroke={fill} stroke-width="7" stroke-linecap="round" />
+        <path d="M169 54c-30-18-66-8-80 22 26-18 54-16 80 4V54Z" fill={fill} />
+      </Fragment>
+    )
+  }
+  {
+    weapon === 'orb' && (
+      <Fragment>
+        <circle cx="165" cy="120" r="24" fill={fill} opacity="0.65" />
+        <circle cx="165" cy="120" r="14" fill={fill} />
+        <ellipse cx="165" cy="120" rx="34" ry="11" stroke={fill} stroke-width="3" transform="rotate(-25 165 120)" />
+      </Fragment>
+    )
+  }
+  {
+    weapon === 'spear' && (
+      <Fragment>
+        <path d="M164 62v188" stroke={fill} stroke-width="6" stroke-linecap="round" />
+        <path d="m164 22 12 42h-24l12-42Z" fill={fill} />
+        <path d="M152 64h24v7h-24z" fill={fill} />
+      </Fragment>
+    )
+  }
+</svg>

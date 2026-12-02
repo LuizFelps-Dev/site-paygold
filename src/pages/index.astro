@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import HeroCollage from '../components/HeroCollage.astro';
+import FAQAccordion from '../components/FAQAccordion';
+import GameCard from '../components/GameCard.astro';
+import Icon from '../components/Icon.astro';
+import { faqItems } from '../data/faq';
+import { games, type Game } from '../data/games';
+import { siteConfig } from '../data/site';
+import { defaultWaLink } from '../utils/whatsapp';
+import { hasInstagram, instagramHandle, instagramUrl } from '../utils/instagram';
+
+const heroGames = games.filter((game): game is Game & { image: string } => Boolean(game.image));
+
+const steps = [
+  {
+    number: '01',
+    icon: 'sparkles' as const,
+    title: 'Escolha seu jogo',
+    description:
+      'Selecione um dos jogos suportados. Cada card já tem uma mensagem pronta para o seu pedido.',
+  },
+  {
+    number: '02',
+    icon: 'send' as const,
+    title: 'Chame no WhatsApp',
+    description:
+      'O botão abre uma conversa com o nome do jogo já escrito. Combine quantidade, preço e entrega.',
+  },
+  {
+    number: '03',
+    icon: 'zap' as const,
+    title: 'Jogue',
+    description: 'Diversão garantida no seu jogo sem burocracia, direto no seu personagem.',
+  },
+];
+
+const paymentMethods = [
+  { name: 'Pix', icon: '/pix-icon.svg' },
+  { name: 'Boleto', icon: '/boleto-icon.svg' },
+  { name: 'Bitcoin', icon: '/bitcoin-icon.svg' },
+  { name: 'Ethereum', icon: '/ethereum-icon.svg' },
+  { name: 'PayPal', icon: '/paypal-icon.svg' },
+  { name: 'Cartão de Crédito', icon: '/cartao-icon.svg' },
+];
+---
+<BaseLayout>
+  <!-- NAV -->
+  <header class="fixed inset-x-0 top-0 z-40 border-b border-white/[0.06] bg-ink-950/75 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5" aria-label="Navegação principal">
+      <div class="flex items-center gap-3">
+        <a href="#topo" class="flex items-center gap-2.5 font-display font-bold tracking-tight text-white">
+          <img src="/logo-goldaxe.png" alt="PayGold" class="h-9 w-9 rounded-xl object-contain" />
+          <span class="font-display text-lg tracking-tight">{siteConfig.brand}</span>
+        </a>
+
+        {
+          hasInstagram && (
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram @${instagramHandle}`}
+              title={`@${instagramHandle}`}
+              class="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition-all duration-200 hover:border-gold-400/60 hover:text-gold-300 hover:shadow-glow"
+            >
+              <Icon name="instagram" class="h-[18px] w-[18px]" />
+            </a>
+          )
+        }
+      </div>
+
+      <div class="hidden items-center gap-8 text-sm text-slate-400 md:flex">
+        <a href="#jogos" class="transition-colors hover:text-white">Jogos</a>
+        <a href="#como-funciona" class="transition-colors hover:text-white">Como funciona</a>
+        <a href="#faq" class="transition-colors hover:text-white">FAQ</a>
+        <a href="#contato" class="transition-colors hover:text-white">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="topo" class="pb-20 pt-28">
+    <!-- HERO / TOPO -->
+    <section aria-label="Apresentação" class="mx-auto max-w-5xl px-4 text-center sm:px-6">
+      <span class="section-label mx-auto">Gold &amp; Itens • Entrega rápida</span>
+      <h1 class="mt-6 font-display text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
+        Gold e itens para os seus
+        <span class="font-serif italic text-gradient"> MMORPGs favoritos</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        {siteConfig.description}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#jogos" class="btn-primary font-display">
+          Ver jogos
+          <Icon name="arrow" class="h-4 w-4" />
+        </a>
+        <a href={defaultWaLink} target="_blank" rel="noopener noreferrer" class="btn-ghost font-display">
+          Falar no WhatsApp
+        </a>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium text-slate-300 sm:text-sm">
+        <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/25 bg-gold-400/[0.07] px-4 py-2">
+          <Icon name="shield" class="h-4 w-4 shrink-0 text-gold-300" />
+          Vários anos no mercado de MMORPGs e Games
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
+          <Icon name="zap" class="h-4 w-4 shrink-0 text-gold-300" />
+          Entrega rápida e segura
+        </span>
+      </div>
+    </section>
+
+    <!-- COLLAGE -->
+    <section aria-label="Destaques" class="mt-12 w-full">
+      <HeroCollage images={heroGames} />
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
+      <h2 class="text-center font-display text-3xl font-bold text-white sm:text-4xl">Como funciona</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-3">
+        {
+          steps.map((step) => (
+            <div class="glass rounded-2xl p-6 shadow-card">
+              <span class="font-display text-sm font-bold text-gold-300">{step.number}</span>
+              <div class="mt-4 text-gold-300">
+                <Icon name={step.icon} class="h-7 w-7" />
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-white">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-400">{step.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- JOGOS (de canto a canto) -->
+    <section id="jogos" class="mt-20 w-full px-2 sm:px-3">
+      <div class="mb-8 px-2 text-center">
+        <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Jogos disponíveis</h2>
+        <p class="mt-2 text-sm text-slate-400">Escolha seu jogo e fale direto no WhatsApp.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+        {games.map((game, index) => <GameCard game={game} index={index} />)}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto mt-20 max-w-5xl px-4 sm:px-6">
+      <h2 class="text-center font-display text-3xl font-bold text-white sm:text-4xl">Perguntas frequentes</h2>
+      <div class="mt-10">
+        <FAQAccordion items={faqItems} ctaHref={defaultWaLink} client:visible />
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+        <div>
+          <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Faça seu pedido</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Preencha o formulário abaixo e abra a conversa direto no WhatsApp com o jogo já selecionado.
+            Atendimento rápido, sem burocracia e com segurança.
+          </p>
+          <a
+            href={defaultWaLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 px-6 py-3 font-display text-sm font-bold text-ink-950 transition-transform hover:scale-105"
+          >
+            <Icon name="send" class="h-4 w-4" />
+            Falar no WhatsApp
+          </a>
+        </div>
+        <ContactForm />
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/[0.06] bg-ink-950/75 py-8">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-3 font-display font-bold text-white">
+          <a href="#topo" class="flex items-center gap-2.5">
+            <img src="/logo-goldaxe.png" alt="PayGold" class="h-8 w-8 rounded-lg object-contain" />
+            <span>{siteConfig.brand}</span>
+          </a>
+
+          {
+            hasInstagram && (
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram @${instagramHandle}`}
+                title={`@${instagramHandle}`}
+                class="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition-all duration-200 hover:border-gold-400/60 hover:text-gold-300"
+              >
+                <Icon name="instagram" class="h-4 w-4" />
+              </a>
+            )
+          }
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <span class="font-display text-xs uppercase tracking-wider text-gold-300">Formas de Pagamento</span>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {paymentMethods.map((method) => (
+              <div class="flex items-center gap-1.5 text-xs text-slate-400">
+                <img src={method.icon} alt={method.name} title={method.name} class="h-6 w-6 object-contain" loading="lazy" />
+                <span>{method.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500">&copy; {new Date().getFullYear()} {siteConfig.brand}. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>
