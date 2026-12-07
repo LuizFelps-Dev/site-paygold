@@ -6,19 +6,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
-  # Content Security Policy
+  # Content Security Policy (precisa ficar em UMA linha no _headers)
   # Ajuste se adicionar analytics, fonts, etc.
-  Content-Security-Policy:
-    default-src 'self';
-    script-src 'self' 'unsafe-inline' https://plausible.io;
-    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-    font-src 'self' https://fonts.gstatic.com;
-    img-src 'self' data: https:;
-    connect-src 'self' https://plausible.io https://wa.me;
-    frame-ancestors 'none';
-    base-uri 'self';
-    form-action 'self' https://wa.me;
-    object-src 'none';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://plausible.io https://wa.me; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me; object-src 'none';
 
   # Cache otimizado para assets estáticos
   /_astro/*
