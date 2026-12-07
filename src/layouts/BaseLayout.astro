@@ -15,7 +15,7 @@ const {
   description = siteConfig.description,
 } = Astro.props;
 
-const siteUrl = (Astro.site ?? new URL('https://seusite.com.br')).href.replace(/\/$/, '');
+const siteUrl = (Astro.site ?? new URL('https://paygold.shop')).href.replace(/\/$/, '');
 const canonicalUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
 const ogImage = `${siteUrl}/og-image.svg`;
 const keywords = `gold e itens mmorpg, ${games.flatMap((game) => [`gold ${game.name.toLowerCase()}`, `itens ${game.name.toLowerCase()}`]).join(', ')}`;
