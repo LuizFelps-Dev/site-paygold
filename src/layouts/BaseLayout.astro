@@ -23,7 +23,12 @@ const canonicalUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
 const ogImage = `${siteUrl}/og-image.svg`;
 const keywords = `gold e itens mmorpg, ${games.flatMap((game) => [`gold ${game.name.toLowerCase()}`, `itens ${game.name.toLowerCase()}`]).join(', ')}`;
 
-/** JSON-LD: Service + Product em um único grafo. */
+/**
+ * JSON-LD: WebSite + Service em um único grafo.
+ * Não usamos Product: o preço é "sob consulta" (varia por jogo/servidor/quantidade),
+ * e marcar preço fixo sem ele aparecer na página viola as diretrizes do Google.
+ * Product também exigiria review/aggregateRating reais para os snippets de produto.
+ */
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -43,32 +48,16 @@ const jsonLd = {
       description,
       provider: {
         '@type': 'Organization',
+        '@id': `${siteUrl}/#organization`,
         name: siteConfig.brand,
         url: siteUrl,
+        logo: ogImage,
       },
       areaServed: 'BR',
       availableChannel: {
         '@type': 'ServiceChannel',
         serviceUrl: defaultWaLink,
         servicePhone: `+${siteConfig.whatsapp}`,
-      },
-    },
-    {
-      '@type': 'Product',
-      '@id': `${siteUrl}/#product`,
-      name: 'Gold e itens MMORPG — 15 jogos suportados',
-      description,
-      category: 'Virtual Goods',
-      brand: {
-        '@type': 'Brand',
-        name: siteConfig.brand,
-      },
-      offers: {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'BRL',
-        lowPrice: '9.90',
-        availability: 'https://schema.org/InStock',
-        url: siteUrl,
       },
     },
   ],
