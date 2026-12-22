@@ -1,0 +1,35 @@
+---
+interface Props {
+  class?: string;
+  count?: number;
+  flip?: boolean;
+}
+
+const { class: className = '', count = 20, flip = false } = Astro.props;
+
+const colors = ['#ff4d4d', '#34d399', '#fbbf24', '#60a5fa', '#ff7edb', '#fff4b8'];
+const bulbs = Array.from({ length: count }, (_, i) => ({
+  color: colors[i % colors.length],
+  delay: (i * 0.19).toFixed(2),
+  dur: (1.15 + (i % 4) * 0.18).toFixed(2),
+  drop: 8 + ((i * 7) % 11),
+  size: 8 + (i % 3) * 2,
+}));
+---
+
+<div class={`xmas-lights ${flip ? 'xmas-lights--flip' : ''} ${className}`} aria-hidden="true">
+  <svg class="xmas-wire" viewBox="0 0 1000 70" preserveAspectRatio="none">
+    <path d="M0,12 C70,58 150,62 250,32 C350,2 430,2 500,30 C570,58 660,62 760,30 C860,-2 940,10 1000,28" />
+  </svg>
+  <div class="xmas-bulbs">
+    {bulbs.map((b) => (
+      <span
+        class="xmas-bulb"
+        style={`--c:${b.color};--delay:${b.delay}s;--dur:${b.dur}s;--drop:${b.drop}px;--size:${b.size}px;`}
+      >
+        <span class="xmas-bulb-cap"></span>
+        <span class="xmas-bulb-glass"></span>
+      </span>
+    ))}
+  </div>
+</div>

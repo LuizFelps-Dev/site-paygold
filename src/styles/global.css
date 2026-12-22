@@ -234,3 +234,161 @@
     animation: none;
   }
 }
+
+/* ===========================
+   NATAL / CHRISTMAS SKIN
+   =========================== */
+.xmas-hero {
+  padding: 0.25rem 0 0.25rem;
+}
+
+.xmas-lights {
+  position: relative;
+  height: 54px;
+  overflow: visible;
+}
+
+.xmas-lights--flip .xmas-wire {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+.xmas-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.xmas-wire path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.xmas-bulbs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 2.5%;
+}
+
+.xmas-bulb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(var(--drop));
+  transform-origin: top center;
+  animation: xmas-sway calc(var(--dur) * 2.2) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+.xmas-bulb-cap {
+  width: calc(var(--size) * 0.55);
+  height: calc(var(--size) * 0.45);
+  background: #5b5b66;
+  border-radius: 2px 2px 1px 1px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+.xmas-bulb-glass {
+  width: var(--size);
+  height: calc(var(--size) * 1.25);
+  margin-top: -1px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #fffde8 0%, var(--c) 35%, color-mix(in srgb, var(--c) 70%, #000) 100%);
+  box-shadow:
+    0 0 6px 2px color-mix(in srgb, var(--c) 85%, transparent),
+    0 0 18px 6px color-mix(in srgb, var(--c) 55%, transparent),
+    0 0 34px 10px color-mix(in srgb, var(--c) 25%, transparent);
+  animation: xmas-blink var(--dur) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+@keyframes xmas-blink {
+  0%, 100% {
+    filter: brightness(1.25) saturate(1.1);
+    opacity: 1;
+    box-shadow:
+      0 0 6px 2px color-mix(in srgb, var(--c) 90%, transparent),
+      0 0 18px 7px color-mix(in srgb, var(--c) 65%, transparent),
+      0 0 36px 12px color-mix(in srgb, var(--c) 30%, transparent);
+  }
+  50% {
+    filter: brightness(0.45) saturate(0.7);
+    opacity: 0.55;
+    box-shadow:
+      0 0 2px 1px color-mix(in srgb, var(--c) 40%, transparent),
+      0 0 6px 2px color-mix(in srgb, var(--c) 20%, transparent);
+  }
+}
+
+@keyframes xmas-sway {
+  0% { transform: translateY(var(--drop)) rotate(-4deg); }
+  100% { transform: translateY(calc(var(--drop) + 2px)) rotate(4deg); }
+}
+
+.xmas-title-glow {
+  text-shadow: 0 0 24px rgba(255, 247, 204, 0.08);
+}
+
+.xmas-favorites {
+  position: relative;
+  filter: drop-shadow(0 0 16px rgba(212, 169, 63, 0.28)) drop-shadow(0 0 32px rgba(255, 80, 80, 0.08));
+}
+
+.xmas-sparkle {
+  position: absolute;
+  color: #fff4b8;
+  font-size: 1rem;
+  opacity: 0;
+  text-shadow: 0 0 10px rgba(255, 244, 184, 0.9), 0 0 22px rgba(255, 90, 90, 0.35);
+  animation: xmas-twinkle var(--st) ease-in-out infinite;
+  animation-delay: var(--sd);
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.6) rotate(0deg) translateY(0); }
+  20% { opacity: 0.95; transform: scale(1) rotate(12deg) translateY(-2px); }
+  50% { opacity: 0.25; transform: scale(0.8) rotate(-8deg) translateY(2px); }
+  80% { opacity: 0.9; transform: scale(1.05) rotate(10deg) translateY(-1px); }
+}
+
+.xmas-floaty {
+  animation: xmas-floaty 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+}
+
+@keyframes xmas-floaty {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+@media (max-width: 640px) {
+  .xmas-lights { height: 42px; }
+  .xmas-bulb-glass {
+    box-shadow:
+      0 0 4px 1px color-mix(in srgb, var(--c) 80%, transparent),
+      0 0 10px 4px color-mix(in srgb, var(--c) 40%, transparent);
+  }
+  .xmas-sparkle { font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb,
+  .xmas-bulb-glass,
+  .xmas-sparkle,
+  .xmas-floaty {
+    animation: none !important;
+  }
+  .xmas-bulb-glass {
+    opacity: 0.9;
+    filter: none;
+  }
+  .xmas-sparkle { opacity: 0.55; }
+}
