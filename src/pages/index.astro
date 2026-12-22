@@ -10,6 +10,7 @@ import { games, type Game } from '../data/games';
 import { siteConfig } from '../data/site';
 import { defaultWaLink } from '../utils/whatsapp';
 import { hasInstagram, instagramHandle, instagramUrl } from '../utils/instagram';
+import { hasYoutube, youtubeHandle, youtubeUrl } from '../utils/youtube';
 
 const heroGames = games.filter((game): game is Game & { image: string } => Boolean(game.image));
 
@@ -66,6 +67,21 @@ const paymentMethods = [
               class="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition-all duration-200 hover:border-gold-400/60 hover:text-gold-300 hover:shadow-glow"
             >
               <Icon name="instagram" class="h-[18px] w-[18px]" />
+            </a>
+          )
+        }
+
+        {
+          hasYoutube && (
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`YouTube @${youtubeHandle}`}
+              title={`@${youtubeHandle}`}
+              class="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition-all duration-200 hover:border-gold-400/60 hover:text-gold-300 hover:shadow-glow"
+            >
+              <Icon name="youtube" class="h-[18px] w-[18px]" />
             </a>
           )
         }
@@ -201,6 +217,21 @@ const paymentMethods = [
                 class="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition-all duration-200 hover:border-gold-400/60 hover:text-gold-300"
               >
                 <Icon name="instagram" class="h-4 w-4" />
+              </a>
+            )
+          }
+
+          {
+            hasYoutube && (
+              <a
+                href={youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`YouTube @${youtubeHandle}`}
+                title={`@${youtubeHandle}`}
+                class="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition-all duration-200 hover:border-gold-400/60 hover:text-gold-300"
+              >
+                <Icon name="youtube" class="h-4 w-4" />
               </a>
             )
           }
