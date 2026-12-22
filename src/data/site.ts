@@ -17,5 +17,5 @@ export const siteConfig = {
   instagram,
   youtube,
   description:
-    'Gold e itens para os MMORPGs que você ama: Priston Tale, Cabal, Tibia, WoW, Lineage 2, Metin 2, Ragnarok, Mu Online, Flyff, Perfect World, Aion, Black Desert, Lost Ark, New World e Albion Online. Compre pelo WhatsApp com atendimento rápido.',
+    'Gold e itens para os MMORPGs que você ama: Priston Tale, Cabal, Tibia, WoW, Lineage 2, Metin 2, Ragnarok, Mu Online, Flyff, Perfect World, Aion, Black Desert, Lost Ark, New World, Albion Online e Path of Exile 2. Compre pelo WhatsApp com atendimento rápido.',
 } as const;

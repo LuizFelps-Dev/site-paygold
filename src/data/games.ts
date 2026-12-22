@@ -206,4 +206,16 @@ export const games: Game[] = [
     accessory: 'helmet',
     tags: ['Sandbox', 'Economia', 'Guildas'],
   },
+  {
+    id: 'path-of-exile-2',
+    name: 'Path of Exile 2',
+    tagline: 'A escuridão de Wraeclast te chama.',
+    emoji: '💎',
+    from: '#d6a25a',
+    to: '#7a1a10',
+    image: '/imagens/path-of-exile-2.jpg',
+    weapon: 'sword',
+    accessory: 'hood',
+    tags: ['ARPG', 'Loot', 'Exílio'],
+  },
 ];
